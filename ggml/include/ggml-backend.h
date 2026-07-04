@@ -245,6 +245,9 @@ extern "C" {
     // Load all known backends from dynamic libraries
     GGML_API void               ggml_backend_load_all(void);
     GGML_API void               ggml_backend_load_all_from_path(const char * dir_path);
+    // Load the best-scoring variant of a single backend (e.g. "cpu") from dir_path,
+    // falling back to the non-variant library name if no scored variant is found
+    GGML_API ggml_backend_reg_t ggml_backend_load_best(const char * name, bool silent, const char * dir_path);
 
     //
     // Backend scheduler
